@@ -1,10 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
-
+* {
+  margin: 0;
+  padding: 5px;
+  font-family: "Outfit", sans-serif;
+}
 /* ===================== Body ===================== */
 body {
-  margin: 0;
-  padding: 0;
-  font-family: "Outfit", sans-serif;
   background: linear-gradient(
     135deg,
     #667eea,
@@ -14,21 +15,11 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  overflow-x: hidden; /* Prevent horizontal scroll on small screens */
-}
-
-/* ===================== Wrapper ===================== */
-.wrapper {
-  width: 100%;
-  max-width: 500px; /* Slightly increased for better desktop view */
-  padding: 0 20px;
-  box-sizing: border-box;
 }
 
 /* ===================== Glass Card ===================== */
 .card {
-  width: 100%;
-  max-width: 420px; /* Allow shrinking on small screens */
+
   border-radius: 20px;
   padding: 35px;
   backdrop-filter: blur(15px);
@@ -143,7 +134,7 @@ input:focus {
 .dashboard-grid {
   display: grid;
   gap: 20px;
-  grid-template-columns: 1fr; /* Default to single column */
+  grid-template-columns: repeat(2, 1fr); /* Default to single column */
   margin-top: 20px;
 }
 
