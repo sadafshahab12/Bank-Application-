@@ -1,0 +1,249 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+/* ===================== Body ===================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2
+  ); /* Changed to a lighter purple-blue gradient, removing dark/black tones */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevent horizontal scroll on small screens */
+}
+
+/* ===================== Wrapper ===================== */
+.wrapper {
+  width: 100%;
+  max-width: 500px; /* Slightly increased for better desktop view */
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* ===================== Glass Card ===================== */
+.card {
+  width: 100%;
+  max-width: 420px; /* Allow shrinking on small screens */
+  border-radius: 20px;
+  padding: 35px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  margin: 0 auto; /* Center on all devices */
+}
+
+/* ===================== Typography ===================== */
+.title {
+  text-align: center;
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+/* ===================== Inputs ===================== */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  box-sizing: border-box; /* Include padding in width */
+  margin-bottom: 15px; /* Added space between inputs */
+  font-family: "Outfit", sans-serif;
+}
+
+input::placeholder {
+  color: #ccc;
+  font-family: "Outfit", sans-serif;
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px #00ffe0;
+}
+
+/* Screen reader only label */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===================== Buttons ===================== */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #8e2de2,
+    #4a00e0
+  ); /* Changed to purple gradient */
+  color: white;
+  box-sizing: border-box;
+}
+
+.btn:focus {
+  outline: 2px solid #00ffe0;
+  outline-offset: 2px;
+}
+
+.logout {
+  background: linear-gradient(90deg, #ff6b6b, #ff4757);
+  width: auto; /* Allow logout button to be smaller */
+  padding: 8px 16px;
+}
+
+/* ===================== Balance Box ===================== */
+.balance-box {
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.balance-title {
+  color: #ddd;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.balance-value {
+  color: #00ffe0;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* ===================== Dashboard Grid ===================== */
+.dashboard-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr; /* Default to single column */
+  margin-top: 20px;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ===================== Dashboard Header ===================== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #fff;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+/* ===================== Response ===================== */
+.response {
+  margin-top: 15px;
+  text-align: center;
+  color: #ffeeaa;
+  font-size: 14px;
+}
+
+/* ===================== Responsiveness ===================== */
+
+/* Tablet and larger (768px and up) */
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(250px, 1fr)
+    ); /* 2 columns on tablets */
+  }
+  .card {
+    padding: 40px; /* Slightly more padding */
+  }
+  .title {
+    font-size: 32px; /* Larger title */
+  }
+  .balance-value {
+    font-size: 36px; /* Larger balance */
+  }
+}
+
+/* Desktop and larger (1024px and up) */
+@media (min-width: 1024px) {
+  .wrapper {
+    max-width: 600px; /* Wider on desktop */
+  }
+  .dashboard-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(280px, 1fr)
+    ); /* Flexible columns */
+  }
+  .btn {
+    font-size: 18px; /* Larger buttons */
+    padding: 14px;
+  }
+  input {
+    font-size: 16px;
+    padding: 14px;
+  }
+}
+
+/* Mobile (up to 767px) */
+@media (max-width: 767px) {
+  .card {
+    padding: 25px; /* Reduce padding for small screens */
+    border-radius: 15px; /* Slightly smaller radius */
+  }
+  .title {
+    font-size: 24px; /* Smaller title */
+  }
+  .subtitle {
+    font-size: 14px;
+  }
+  .balance-value {
+    font-size: 28px; /* Smaller balance */
+  }
+  .btn {
+    font-size: 14px;
+    padding: 14px; /* Taller for touch */
+  }
+  input {
+    font-size: 14px;
+    padding: 14px; /* Taller inputs */
+  }
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .logout {
+    align-self: flex-end;
+  }
+}

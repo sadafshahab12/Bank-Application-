@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank App - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Auth Section -->
+      <div class="card glass fade-in" id="auth-section">
+        <h1 class="title">Bank App</h1>
+        <h2 class="subtitle">Login to your account</h2>
+        <form id="auth-form" class="form-control" aria-label="Login Form">
+          <label for="name" class="sr-only">Name</label>
+          <input type="text" id="name" placeholder="Enter Name" required />
+          <label for="pin" class="sr-only">PIN</label>
+          <input type="password" id="pin" placeholder="Enter PIN" required />
+          <button type="submit" class="btn">Login</button>
+        </form>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div
+        class="card glass fade-in"
+        id="dashboard-section"
+        style="display: none"
+      >
+        <div class="dashboard-header">
+          <h2 id="welcome-message"></h2>
+          <button id="logout-button" class="btn logout" aria-label="Logout">
+            Logout
+          </button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="balance-box glass-light">
+            <p class="balance-title">Current Balance</p>
+            <p class="balance-value" id="balance">$0.00</p>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Deposit Money</h3>
+            <form
+              id="deposit-form"
+              class="form-control"
+              aria-label="Deposit Form"
+            >
+              <label for="deposit-amount" class="sr-only">Deposit Amount</label>
+              <input
+                type="number"
+                id="deposit-amount"
+                placeholder="Amount"
+                min="0"
+                step="0.01"
+                required
+              />
+              <button type="submit" class="btn">Deposit</button>
+            </form>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Transfer Money</h3>
+            <form
+              id="transfer-form"
+              class="form-control"
+              aria-label="Transfer Form"
+            >
+              <label for="recipient-name" class="sr-only">Recipient Name</label>
+              <input
+                type="text"
+                id="recipient-name"
+                placeholder="Recipient Name"
+                required
+              />
+              <label for="transfer-amount" class="sr-only"
+                >Transfer Amount</label
+              >
+              <input
+                type="number"
+                id="transfer-amount"
+                placeholder="Amount"
+                min="0"
+                step="0.01"
+                required
+              />
+              <button type="submit" class="btn">Transfer</button>
+            </form>
+          </div>
+        </div>
+
+        <div
+          id="response-section"
+          class="response"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
